@@ -52,14 +52,12 @@ use std::fs::File;
 use std::io::{self, BufRead};
 use std::path::Path;
 
-fn main() {
-    // File hosts.txt must exist in the current path
-    if let Ok(lines) = read_lines("./hosts.txt") {
-        // Consumes the iterator, returns an (Optional) String
-        for line in lines.map_while(Result::ok) {
-            println!("{}", line);
-        }
+fn main() -> io::Result<()> {
+    let lines = read_lines("./hosts.txt")?;
+    for line in lines {
+        println!("{}", line?);
     }
+    Ok(())
 }
 
 // The output is wrapped in a Result to allow matching on errors.
@@ -71,7 +69,9 @@ where P: AsRef<Path>, {
 }
 ```
 
-Running this program simply prints the lines individually.
+`read_lines("./hosts.txt")?` returns early if the file cannot be opened.
+Each item from the iterator is itself an `io::Result<String>`, so the second
+`?` reports a read error even if earlier lines were printed successfully.
 
 ```shell
 $ echo -e "127.0.0.1\n192.168.0.1\n" > hosts.txt
