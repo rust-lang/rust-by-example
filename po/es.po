@@ -991,7 +991,7 @@ msgstr ""
 
 #: src/hello.md:13
 msgid "// This is the main function.\n"
-msgstr "// Esta es la función main"
+msgstr "// Esta es la función main.\n"
 
 #: src/hello.md:16
 msgid "// Statements here are executed when the compiled binary is called.\n"
