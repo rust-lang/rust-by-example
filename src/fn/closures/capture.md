@@ -68,9 +68,9 @@ fn main() {
     let movable = Box::new(3);
 
     // `mem::drop` requires `T` so this must take by value. A copy type
-    // would copy into the closure leaving the original untouched.
-    // A non-copy must move and so `movable` immediately moves into
-    // the closure.
+    // would be captured by reference and copied when the closure is
+    // called, leaving the original untouched. A non-copy must move and
+    // so `movable` immediately moves into the closure.
     let consume = || {
         println!("`movable`: {:?}", movable);
         mem::drop(movable);
