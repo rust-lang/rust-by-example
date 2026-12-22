@@ -12,9 +12,9 @@ foo<'a>
 ```
 
 Similar to [closures][anonymity], using lifetimes requires generics.
-Additionally, this lifetime syntax indicates that the lifetime of `foo`
-may not exceed that of `'a`. Explicit annotation of a type has the form
-`&'a T` where `'a` has already been introduced.
+The lifetime parameter describes how long a reference must stay valid,
+such as a parameter or return value of type `&'a T`. It does not describe
+how long `foo` itself exists or how long a call to it takes.
 
 In cases with multiple lifetimes, the syntax is similar:
 
@@ -23,14 +23,14 @@ foo<'a, 'b>
 // `foo` has lifetime parameters `'a` and `'b`
 ```
 
-In this case, the lifetime of `foo` cannot exceed that of either `'a` *or* `'b`.
+The two parameters can describe separate lifetimes, such as those of
+references with types `&'a T` and `&'b T`.
 
 See the following example for explicit lifetime annotation in use:
 
 ```rust,editable,ignore,mdbook-runnable
-// `print_refs` takes two references to `i32` which have different
-// lifetimes `'a` and `'b`. These two lifetimes must both be at
-// least as long as the function `print_refs`.
+// `print_refs` takes two references to `i32` with independent lifetimes
+// `'a` and `'b`. Each must be valid where it is used.
 fn print_refs<'a, 'b>(x: &'a i32, y: &'b i32) {
     println!("x is {} and y is {}", x, y);
 }
@@ -39,11 +39,9 @@ fn print_refs<'a, 'b>(x: &'a i32, y: &'b i32) {
 fn failed_borrow<'a>() {
     let _x = 12;
 
-    // ERROR: `_x` does not live long enough
+    // ERROR: `'a` is a generic parameter, so this body must work
+    // for any `'a`. The borrow of local data cannot satisfy that promise.
     let _y: &'a i32 = &_x;
-    // Attempting to use the lifetime `'a` as an explicit type annotation
-    // inside the function will fail because the lifetime of `&_x` is shorter
-    // than that of `_y`. A short lifetime cannot be coerced into a longer one.
 }
 
 fn main() {
@@ -52,14 +50,9 @@ fn main() {
 
     // Borrows (`&`) of both variables are passed into the function.
     print_refs(&four, &nine);
-    // Any input which is borrowed must outlive the borrower.
-    // In other words, the lifetime of `four` and `nine` must
-    // be longer than that of `print_refs`.
+    // Both variables stay alive while their references are used.
 
     failed_borrow();
-    // `failed_borrow` contains no references to force `'a` to be
-    // longer than the lifetime of the function, but `'a` is longer.
-    // Because the lifetime is never constrained, it defaults to `'static`.
 }
 ```
 
