@@ -12,7 +12,7 @@ That's the contract that any set collection fulfills.
 
 If you insert a value that is already present in the `HashSet`,
 (i.e. the new value is equal to the existing and they both have the same hash),
-then the new value will replace the old.
+then the set is not modified and `false` is returned.
 
 This is great for when you never want more than one of something,
 or when you want to know if you've already got something.
