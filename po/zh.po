@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Rust By Example\n"
-"POT-Creation-Date: 2026-07-05T09:41:29+08:00\n"
+"POT-Creation-Date: 2026-12-25T01:54:01+08:00\n"
 "PO-Revision-Date: 2026-07-05 10:00+0800\n"
 "Last-Translator: Binlogo <binboy@live.com>\n"
 "Language-Team: Chinese\n"
@@ -1132,9 +1132,9 @@ msgstr "\"`x` 是 10 还是 100？x = {}\""
 #: src/hello/print/print_display/testcase_list.md:61 src/hello/print/fmt.md:94
 #: src/primitives.md:64 src/custom_types/enum.md:100
 #: src/custom_types/enum/enum_use.md:45 src/custom_types/enum/c_like.md:33
-#: src/custom_types/enum/testcase_linked_list.md:78
+#: src/custom_types/enum/testcase_linked_list.md:70
 #: src/custom_types/constants.md:35 src/types/alias.md:30
-#: src/flow_control/for.md:135 src/flow_control/match/destructuring.md:17
+#: src/flow_control/for.md:139 src/flow_control/match/destructuring.md:17
 #: src/flow_control/match/destructuring/destructure_tuple.md:25
 #: src/flow_control/match/destructuring/destructure_slice.md:46
 #: src/flow_control/match/destructuring/destructure_enum.md:48
@@ -1249,8 +1249,8 @@ msgstr "\"{0}，这是 {1}。{1}，这是 {0}\""
 msgid "\"Alice\""
 msgstr "\"Alice\""
 
-#: src/hello/print.md:26 src/flow_control/for.md:78 src/flow_control/for.md:98
-#: src/flow_control/for.md:118
+#: src/hello/print.md:26 src/flow_control/for.md:82 src/flow_control/for.md:102
+#: src/flow_control/for.md:122
 msgid "\"Bob\""
 msgstr "\"Bob\""
 
@@ -1679,7 +1679,7 @@ msgstr ""
 #: src/hello/print/print_display/testcase_list.md:13
 #: src/hello/print/print_display/testcase_list.md:38
 #: src/hello/print/print_display/testcase_list.md:48 src/hello/print/fmt.md:53
-#: src/custom_types/enum/testcase_linked_list.md:74 src/conversion/string.md:25
+#: src/custom_types/enum/testcase_linked_list.md:66 src/conversion/string.md:25
 #: src/flow_control/loop.md:26 src/flow_control/while.md:21
 #: src/flow_control/for.md:23 src/flow_control/for.md:43 src/fn.md:40
 #: src/fn/closures/capture.md:96 src/fn/closures/capture.md:97
@@ -1752,6 +1752,7 @@ msgid "// Use `self.number` to refer to each positional data point.\n"
 msgstr "// 使用 `self.number` 引用每个位置的数据点。\n"
 
 #: src/hello/print/print_display.md:58
+#: src/custom_types/enum/testcase_linked_list.md:49
 msgid "\"({}, {})\""
 msgstr "\"({}, {})\""
 
@@ -3056,117 +3057,108 @@ msgid "[casting](../../types/cast.md)"
 msgstr "[类型转换](../../types/cast.md)"
 
 #: src/custom_types/enum/testcase_linked_list.md:3
-msgid "A common way to implement a linked-list is via `enums`:"
-msgstr "使用 `enum` 是实现链表的常见方法："
+msgid ""
+"A possible way to implement a linked list of `u32` elements is via enums:"
+msgstr ""
+"使用 `enum` 是实现链表的常见方法："
+
+#: src/custom_types/enum/testcase_linked_list.md:7
+msgid ""
+"// Next: Tuple struct that wraps an element and a boxed link to the next "
+"node\n"
+msgstr "// Next：包含一个元素和指向下一节点指针的元组结构体\n"
 
 #: src/custom_types/enum/testcase_linked_list.md:9
+msgid "// End: A node that signifies the end of the linked list\n"
+msgstr "// End：表示链表末尾的节点\n"
+
+#: src/custom_types/enum/testcase_linked_list.md:12
 msgid ""
-"// Cons: Tuple struct that wraps an element and a pointer to the next node\n"
-msgstr "// Cons：包含一个元素和指向下一节点指针的元组结构体\n"
+"// `use` brings the enum variants into scope, so they can be used without "
+"the `LinkedList::` prefix\n"
+msgstr ""
+"// `use` 将枚举变体引入到作用域中，这样无需 `LinkedList::` 前缀即可使用\n"
 
-#: src/custom_types/enum/testcase_linked_list.md:11
-msgid "// Nil: A node that signifies the end of the linked list\n"
-msgstr "// Nil：表示链表末尾的节点\n"
-
-#: src/custom_types/enum/testcase_linked_list.md:14
+#: src/custom_types/enum/testcase_linked_list.md:15
 msgid "// Methods can be attached to an enum\n"
 msgstr "// 可以为枚举实现方法\n"
 
-#: src/custom_types/enum/testcase_linked_list.md:17
-msgid "// Create an empty list\n"
-msgstr "// 创建空链表\n"
-
-#: src/custom_types/enum/testcase_linked_list.md:19
-msgid "// `Nil` has type `List`\n"
-msgstr "// `Nil` 的类型是 `List`\n"
-
-#: src/custom_types/enum/testcase_linked_list.md:23
-msgid ""
-"// Consume a list, and return the same list with a new element at its front\n"
-msgstr "// 消耗一个链表，并返回在其头部添加新元素后的链表\n"
-
-#: src/custom_types/enum/testcase_linked_list.md:25
-msgid "// `Cons` also has type List\n"
-msgstr "// `Cons` 的类型也是 List\n"
-
-#: src/custom_types/enum/testcase_linked_list.md:29
-msgid "// Return the length of the list\n"
-msgstr "// 返回链表长度\n"
-
-#: src/custom_types/enum/testcase_linked_list.md:31
-msgid ""
-"// `self` has to be matched, because the behavior of this method\n"
-"        // depends on the variant of `self`\n"
-"        // `self` has type `&List`, and `*self` has type `List`, matching on "
-"a\n"
-"        // concrete type `T` is preferred over a match on a reference `&T`\n"
-"        // after Rust 2018 you can use self here and tail (with no ref) "
-"below as well,\n"
-"        // rust will infer &s and ref tail.\n"
-"        // See https://doc.rust-lang.org/edition-guide/rust-2018/ownership-"
-"and-lifetimes/default-match-bindings.html\n"
-msgstr ""
-"// 需要对 `self` 进行匹配，因为方法的行为取决于 `self` 的变体\n"
-"        // `self` 的类型是 `&List`，而 `*self` 的类型是 `List`\n"
-"        // 匹配具体类型 `T` 优于匹配引用 `&T`\n"
-"        // 在 Rust 2018 版本后，这里可以直接使用 self，下面可以使用 tail（无"
-"需 ref）\n"
-"        // Rust 会自动推断为 &s 和 ref tail\n"
-"        // 参见 https://doc.rust-lang.org/edition-guide/rust-2018/ownership-"
-"and-lifetimes/default-match-bindings.html\n"
-
-#: src/custom_types/enum/testcase_linked_list.md:39
-msgid ""
-"// Can't take ownership of the tail, because `self` is borrowed;\n"
-"            // instead take a reference to the tail\n"
-"            // And it's a non-tail recursive call which may cause stack "
-"overflow for long lists.\n"
-msgstr ""
-"// 无法获取 tail 的所有权，因为 `self` 是借用的；\n"
-"            // 所以改为获取 tail 的引用\n"
-"            // 而且这是一个非尾递归调用，对于长列表可能导致栈溢出。\n"
-
-#: src/custom_types/enum/testcase_linked_list.md:43
-msgid "// Base Case: An empty list has zero length\n"
-msgstr "// 基本情况：空链表长度为零\n"
-
-#: src/custom_types/enum/testcase_linked_list.md:48
-msgid "// Return representation of the list as a (heap allocated) string\n"
-msgstr "// 返回链表的字符串表示（堆分配）\n"
-
-#: src/custom_types/enum/testcase_linked_list.md:52
-msgid ""
-"// `format!` is similar to `print!`, but returns a heap\n"
-"                // allocated string instead of printing to the console\n"
-msgstr ""
-"// `format!` 类似于 `print!`，但返回堆分配的字符串，\n"
-"                // 而不是打印到控制台\n"
-
-#: src/custom_types/enum/testcase_linked_list.md:54 src/generics/impl.md:44
-msgid "\"{}, {}\""
-msgstr "\"{}, {}\""
-
-#: src/custom_types/enum/testcase_linked_list.md:57
-msgid "\"Nil\""
-msgstr "\"Nil\""
-
-#: src/custom_types/enum/testcase_linked_list.md:64
+#: src/custom_types/enum/testcase_linked_list.md:18
+#: src/custom_types/enum/testcase_linked_list.md:56
 msgid "// Create an empty linked list\n"
 msgstr "// 创建空链表\n"
 
-#: src/custom_types/enum/testcase_linked_list.md:67
+#: src/custom_types/enum/testcase_linked_list.md:20
+msgid "// `End` has type `LinkedList`\n"
+msgstr "// `End` 的类型是 `List`\n"
+
+#: src/custom_types/enum/testcase_linked_list.md:24
+msgid ""
+"// Take ownership of a linked list, and return a new one with a new element "
+"at its front\n"
+msgstr "// 获取一个链表的所有权，并返回在其头部添加新元素后的链表\n"
+
+#: src/custom_types/enum/testcase_linked_list.md:26
+msgid ""
+"// `Next` also has type `LinkedList`, since it is a variant of the "
+"`LinkedList` enum\n"
+msgstr ""
+"// `Next` 也拥有类型 `LinkedList`，因为它也是一个 `LinkedList` 枚举的变体\n"
+
+#: src/custom_types/enum/testcase_linked_list.md:30
+msgid "// Return the length of the linked list\n"
+msgstr "// 返回链表长度\n"
+
+#: src/custom_types/enum/testcase_linked_list.md:32
+msgid ""
+"// `len` depends on which enum variant we have, so we pattern-match on "
+"`self`\n"
+"        // Since this method only borrows `self`, the `tail` binding is also "
+"a borrow\n"
+"        // Note: In Rust 2018+, match infers the needed references "
+"automatically\n"
+msgstr ""
+"// `len` 取决于我们拥有哪个变体，所以对 `self` 进行模式匹配\n"
+"        // 由于该方法只借用了 `self`，因此 `tail` 绑定也是一个借用\n"
+"        // 注：在 Rust 2018+，匹配会自动推导需要的引用\n"
+
+#: src/custom_types/enum/testcase_linked_list.md:36
+msgid ""
+"// Count this node and recursively count the rest of the linked list\n"
+"            // Note: this is not tail-recursive and could overflow for very "
+"long linked lists\n"
+msgstr ""
+"// 计数此节点并递归地计数链表剩下的部分\n"
+"            // 注：这并不是尾递归，它可对非常长的列表会溢出\n"
+
+#: src/custom_types/enum/testcase_linked_list.md:39
+msgid "// Base case: the empty linked list has length 0.\n"
+msgstr "// 基本情况：空链表长度为零\n"
+
+#: src/custom_types/enum/testcase_linked_list.md:44
+msgid ""
+"// Implement `Display` for `LinkedList` so it can be printed to the console "
+"using `println!`\n"
+msgstr ""
+"// 为 `LinkedList` 实现 `Display`，这它可以通过 `println!` 打印到终端\n"
+
+#: src/custom_types/enum/testcase_linked_list.md:50
+msgid "\"End\""
+msgstr "\"End\""
+
+#: src/custom_types/enum/testcase_linked_list.md:59
 msgid "// Prepend some elements\n"
 msgstr "// 在头部添加一些元素\n"
 
-#: src/custom_types/enum/testcase_linked_list.md:72
+#: src/custom_types/enum/testcase_linked_list.md:64
 msgid "// Show the final state of the list\n"
 msgstr "// 显示链表的最终状态\n"
 
-#: src/custom_types/enum/testcase_linked_list.md:73
+#: src/custom_types/enum/testcase_linked_list.md:65
 msgid "\"linked list has length: {}\""
 msgstr "\"链表长度为：{}\""
 
-#: src/custom_types/enum/testcase_linked_list.md:80
+#: src/custom_types/enum/testcase_linked_list.md:72
 msgid "[`Box`](../../std/box.md) and [methods](../../fn/methods.md)"
 msgstr "[`Box`](../../std/box.md) 和[方法](../../fn/methods.md)"
 
@@ -4289,8 +4281,8 @@ msgid "// Loop while `n` is less than 101\n"
 msgstr "// 当 `n` 小于 101 时继续循环\n"
 
 #: src/flow_control/while.md:15 src/flow_control/for.md:17
-#: src/flow_control/for.md:37 src/flow_control/for.md:53
-#: src/flow_control/for.md:59 src/fn.md:34
+#: src/flow_control/for.md:37 src/flow_control/for.md:54
+#: src/flow_control/for.md:62 src/fn.md:34
 msgid "\"fizzbuzz\""
 msgstr "\"fizzbuzz\""
 
@@ -4337,19 +4329,19 @@ msgstr "另外，可以使用 `a..=b` 表示两端都包含的范围。上面的
 
 #: src/flow_control/for.md:49
 msgid ""
-"Just remember that even though you can compile the code when a>b, the loop "
+"Just remember that even though you can compile the code when `a>b`, the loop "
 "gets never executed."
-msgstr "请记住，即使在 a>b 时代码依然能够编译，循环体也永远不会执行。"
+msgstr "请记住，即使在 `a>b` 时代码依然能够编译，循环体也永远不会执行。"
 
-#: src/flow_control/for.md:56
+#: src/flow_control/for.md:58
 msgid "If you want to count down, you need to use .rev() instead"
 msgstr "如果你想倒序计数，则需要使用 .rev()"
 
-#: src/flow_control/for.md:62
+#: src/flow_control/for.md:66
 msgid "for and iterators"
 msgstr "for 与迭代器"
 
-#: src/flow_control/for.md:64
+#: src/flow_control/for.md:68
 msgid ""
 "The `for in` construct is able to interact with an `Iterator` in several "
 "ways. As discussed in the section on the [Iterator](../trait/iter.md) trait, "
@@ -4361,7 +4353,7 @@ msgstr ""
 "iter.md) 特质一节中讨论的那样，默认情况下 `for` 循环会对集合应用 `into_iter` "
 "函数。然而，这并不是将集合转换为迭代器的唯一方法。"
 
-#: src/flow_control/for.md:69
+#: src/flow_control/for.md:73
 msgid ""
 "`into_iter`, `iter` and `iter_mut` all handle the conversion of a collection "
 "into an iterator in different ways, by providing different views on the data "
@@ -4370,7 +4362,7 @@ msgstr ""
 "`into_iter`、`iter` 和 `iter_mut` 都以不同的方式处理集合到迭代器的转换，通过"
 "提供对数据的不同视图。"
 
-#: src/flow_control/for.md:73
+#: src/flow_control/for.md:77
 msgid ""
 "`iter` - This borrows each element of the collection through each iteration. "
 "Thus leaving the collection untouched and available for reuse after the loop."
@@ -4378,35 +4370,35 @@ msgstr ""
 "`iter` - 在每次迭代中借用集合的每个元素。因此，集合保持不变，并且在循环之后可"
 "以重复使用。"
 
-#: src/flow_control/for.md:78 src/flow_control/for.md:98
-#: src/flow_control/for.md:118
+#: src/flow_control/for.md:82 src/flow_control/for.md:102
+#: src/flow_control/for.md:122
 msgid "\"Frank\""
 msgstr "\"Frank\""
 
-#: src/flow_control/for.md:78 src/flow_control/for.md:82
-#: src/flow_control/for.md:98 src/flow_control/for.md:102
-#: src/flow_control/for.md:118 src/flow_control/for.md:122
+#: src/flow_control/for.md:82 src/flow_control/for.md:86
+#: src/flow_control/for.md:102 src/flow_control/for.md:106
+#: src/flow_control/for.md:122 src/flow_control/for.md:126
 msgid "\"Ferris\""
 msgstr "\"Ferris\""
 
-#: src/flow_control/for.md:82 src/flow_control/for.md:102
-#: src/flow_control/for.md:122
+#: src/flow_control/for.md:86 src/flow_control/for.md:106
+#: src/flow_control/for.md:126
 msgid "\"There is a rustacean among us!\""
 msgstr "\"我们中间有一个 Rustacean！\""
 
-#: src/flow_control/for.md:83
+#: src/flow_control/for.md:87
 msgid "// TODO ^ Try deleting the & and matching just \"Ferris\"\n"
 msgstr "// TODO ^ 尝试删除 & 并只匹配 \"Ferris\"\n"
 
-#: src/flow_control/for.md:84 src/flow_control/for.md:103
+#: src/flow_control/for.md:88 src/flow_control/for.md:107
 msgid "\"Hello {}\""
 msgstr "\"你好 {}\""
 
-#: src/flow_control/for.md:88 src/flow_control/for.md:127
+#: src/flow_control/for.md:92 src/flow_control/for.md:131
 msgid "\"names: {:?}\""
 msgstr "\"names: {:?}\""
 
-#: src/flow_control/for.md:92
+#: src/flow_control/for.md:96
 msgid ""
 "`into_iter` - This consumes the collection so that on each iteration the "
 "exact data is provided. Once the collection has been consumed it is no "
@@ -4415,7 +4407,7 @@ msgstr ""
 "`into_iter` - 这会消耗集合，使得在每次迭代中提供确切的数据。一旦集合被消耗，"
 "它就不再可用于重复使用，因为它已经在循环中被\"移动\"了。"
 
-#: src/flow_control/for.md:107
+#: src/flow_control/for.md:111
 msgid ""
 "// `names` has been 'moved' and can no longer be used.\n"
 "    // Try uncommenting the line below to see the compiler error:\n"
@@ -4425,17 +4417,17 @@ msgstr ""
 "    // 试着取消下面这行的注释，看看编译器错误：\n"
 "    // println!(\"names: {:?}\", names);\n"
 
-#: src/flow_control/for.md:113
+#: src/flow_control/for.md:117
 msgid ""
 "`iter_mut` - This mutably borrows each element of the collection, allowing "
 "for the collection to be modified in place."
 msgstr "`iter_mut` - 这会可变地借用集合的每个元素，允许在原地修改集合。"
 
-#: src/flow_control/for.md:123
+#: src/flow_control/for.md:127
 msgid "\"Hello\""
 msgstr "\"你好\""
 
-#: src/flow_control/for.md:131
+#: src/flow_control/for.md:135
 msgid ""
 "In the above snippets note the type of `match` branch, that is the key "
 "difference in the types of iteration. The difference in type then of course "
@@ -4444,7 +4436,7 @@ msgstr ""
 "在上面的代码片段中，注意 `match` 分支的类型，这是迭代类型的关键区别。类型的差"
 "异意味着可以执行不同的操作。"
 
-#: src/flow_control/for.md:137
+#: src/flow_control/for.md:141
 msgid "[Iterator](../trait/iter.md)"
 msgstr "[迭代器](../trait/iter.md)"
 
@@ -8218,6 +8210,10 @@ msgstr "// Val 的实现\n"
 #: src/generics/impl.md:32
 msgid "// impl of GenVal for a generic type `T`\n"
 msgstr "// 为泛型类型 `T` 实现 GenVal\n"
+
+#: src/generics/impl.md:44
+msgid "\"{}, {}\""
+msgstr "\"{}, {}\""
 
 #: src/generics/impl.md:50
 msgid ""
@@ -16504,11 +16500,15 @@ msgstr "访问或修改静态可变变量"
 msgid "implementing unsafe traits"
 msgstr "实现不安全特征"
 
-#: src/unsafe.md:15
+#: src/unsafe.md:14
+msgid "accessing elements of a `union`"
+msgstr "访问 `union` 中的元素"
+
+#: src/unsafe.md:16
 msgid "Raw Pointers"
 msgstr "裸指针"
 
-#: src/unsafe.md:17
+#: src/unsafe.md:18
 msgid ""
 "Raw pointers `*` and references `&T` function similarly, but references are "
 "always safe because they are guaranteed to point to valid data due to the "
@@ -16518,11 +16518,11 @@ msgstr ""
 "裸指针 `*` 和引用 `&T` 的功能类似，但引用总是安全的，因为借用检查器保证它们指"
 "向有效数据。解引用裸指针只能在 unsafe 块中进行。"
 
-#: src/unsafe.md:32
+#: src/unsafe.md:33
 msgid "Calling Unsafe Functions"
 msgstr "调用不安全函数"
 
-#: src/unsafe.md:34
+#: src/unsafe.md:35
 msgid ""
 "Some functions can be declared as `unsafe`, meaning it is the programmer's "
 "responsibility to ensure correctness instead of the compiler's. One example "
@@ -16535,7 +16535,7 @@ msgstr ""
 "lang.org/std/slice/fn.from_raw_parts.html)，它根据指向第一个元素的指针和长度"
 "创建一个切片。"
 
-#: src/unsafe.md:56
+#: src/unsafe.md:57
 msgid ""
 "For `slice::from_raw_parts`, one of the assumptions which _must_ be upheld "
 "is that the pointer passed in points to valid memory and that the memory "
@@ -16546,6 +16546,42 @@ msgstr ""
 "对于 `slice::from_raw_parts`，**必须**遵守的一个假设是：传入的指针指向有效内"
 "存，且指向的内存类型正确。如果这些不变量未被遵守，那么程序的行为将是未定义"
 "的，无法预知会发生什么。"
+
+#: src/unsafe.md:65
+msgid "Union Elements"
+msgstr "联合体元素"
+
+#: src/unsafe.md:67
+msgid ""
+"Elements of unions overlap in memory, thus changing the value of one element "
+"automatically changes every element's value. They can be used, if you don't "
+"know which data type you will need at runtime. Since Rust offers _safe_ "
+"Enums, the main purpose of Unions is to allow interacting with C code. "
+"Accessing and changing elements of unions is only allowed in unsafe Rust."
+msgstr ""
+"联合体（Union）中的成员在内存中是重叠的，因此改变其中一个成员的值，"
+"会自动改变所有其他成员的值。当你在运行时无法确定具体需要哪种数据类型时，"
+"可以使用联合体。由于 Rust 提供了“安全”的枚举（enum），"
+"联合体的主要用途便在于与 C 代码进行交互。"
+"在 Rust 中，访问或修改联合体的成员仅允许在 `unsafe` 代码块内进行。"
+
+#: src/unsafe.md:79
+msgid "// Creating an object of a union type doesn't require Unsafe Rust.\n"
+msgstr "// 创建联合类型（Union type）的对象不需要使用 Unsafe Rust。\n"
+
+#: src/unsafe.md:82
+msgid ""
+"// Reading and changing u.float or u.integer is only allowed in Unsafe "
+"Rust.\n"
+msgstr "// 仅在 Unsafe Rust 中才允许读取或修改 u.float 或 u.integer。\n"
+
+#: src/unsafe.md:85
+msgid "\"u.float = 123.45, but u.integer = {}\""
+msgstr "\"u.float = 123.45, but u.integer = {}\""
+
+#: src/unsafe.md:89
+msgid "\"u.integer = 42, but u.float = {}\""
+msgstr "\"u.integer = 42, but u.float = {}\""
 
 #: src/unsafe/asm.md:3
 msgid ""
@@ -17260,14 +17296,15 @@ msgstr ""
 #: src/unsafe/asm.md:424
 msgid ""
 "Moreover, on x86 when using the default Intel syntax, due to [an LLVM bug]"
-"(https://bugs.llvm.org/show_bug.cgi?id=36144), you shouldn't use labels "
-"exclusively made of `0` and `1` digits, e.g. `0`, `11` or `101010`, as they "
-"may end up being interpreted as binary values. Using `options(att_syntax)` "
-"will avoid any ambiguity, but that affects the syntax of the _entire_ `asm!` "
-"block. (See [Options](#options), below, for more on `options`.)"
+"(https://github.com/llvm/llvm-project/issues/99547), you shouldn't use "
+"labels exclusively made of `0` and `1` digits, e.g. `0`, `11` or `101010`, "
+"as they may end up being interpreted as binary values. Using "
+"`options(att_syntax)` will avoid any ambiguity, but that affects the syntax "
+"of the _entire_ `asm!` block. (See [Options](#options), below, for more on "
+"`options`.)"
 msgstr ""
 "此外，在 x86 架构上使用默认的 Intel 语法时，由于[一个 LLVM 的 bug](https://"
-"bugs.llvm.org/show_bug.cgi?id=36144)，你不应使用仅由 `0` 和 `1` 组成的标签，"
+"github.com/llvm/llvm-project/issues/99547)，你不应使用仅由 `0` 和 `1` 组成的标签，"
 "如 `0`、`11` 或 `101010`，因为它们可能被误解为二进制值。使用 "
 "`options(att_syntax)` 可以避免这种歧义，但这会影响*整个* `asm!` 块的语法。"
 "（关于 `options` 的更多信息，请参见下文的[选项](#options)。）"
