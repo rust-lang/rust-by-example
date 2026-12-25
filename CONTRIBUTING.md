@@ -70,6 +70,14 @@ To run the tests:
 $ mdbook test
 ```
 
+CI checks the English chapters and their code examples for common misspellings
+with [typos](https://github.com/crate-ci/typos). To run the same check locally:
+
+```bash
+$ cargo install typos-cli --locked --version 1.49.0
+$ typos src
+```
+
 If you're adding a new chapter, you'll need to edit `src\SUMMARY.md` to add it. If
 you're tweaking an existing example, you'll need to edit the corresponding file; check
 `src\SUMMARY.md` to see a mapping of where chapters go to files.
