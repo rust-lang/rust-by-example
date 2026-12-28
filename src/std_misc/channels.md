@@ -36,12 +36,14 @@ fn main() {
         children.push(child);
     }
 
-    // Here, all the messages are collected
+    // Drop the original sender so the channel closes when the last worker exits.
+    drop(tx);
+
+    // recv() waits for a message and returns an error once the channel
+    // is closed and all queued messages have been received.
     let mut ids = Vec::with_capacity(NTHREADS as usize);
-    for _ in 0..NTHREADS {
-        // The `recv` method picks a message from the channel
-        // `recv` will block the current thread if there are no messages available
-        ids.push(rx.recv());
+    while let Ok(id) = rx.recv() {
+        ids.push(id);
     }
 
     // Wait for the threads to complete any remaining work
