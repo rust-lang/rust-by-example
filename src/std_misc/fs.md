@@ -2,7 +2,7 @@
 
 The `std::fs` module contains several functions that deal with the filesystem.
 
-```rust,ignore
+```rust,no_run
 use std::fs;
 use std::fs::{File, OpenOptions};
 use std::io;
@@ -83,12 +83,18 @@ fn main() {
     }
 
     println!("`ls a`");
-    // Read the contents of a directory, returns `io::Result<Vec<Path>>`
+    // Opening the directory returns `io::Result<fs::ReadDir>`.
     match fs::read_dir("a") {
         Err(why) => println!("! {:?}", why.kind()),
-        Ok(paths) => for path in paths {
-            println!("> {:?}", path.unwrap().path());
-        },
+        Ok(entries) => {
+            // Reading each entry can also fail.
+            for entry in entries {
+                match entry {
+                    Ok(entry) => println!("> {:?}", entry.path()),
+                    Err(why) => println!("! {:?}", why.kind()),
+                }
+            }
+        }
     }
 
     println!("`rm a/c/e.txt`");
