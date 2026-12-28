@@ -15,6 +15,15 @@ helper [macros][macros]:
 * `assert_eq!(left, right)` and `assert_ne!(left, right)` - testing left and
   right expressions for equality and inequality respectively.
 
+To try this example, create a library package and enter its directory.
+
+```shell
+$ cargo new --lib adder
+$ cd adder
+```
+
+Replace the contents of `src/lib.rs` with the following code.
+
 ```rust,ignore
 pub fn add(a: i32, b: i32) -> i32 {
     a + b
@@ -46,7 +55,8 @@ mod tests {
 }
 ```
 
-Tests can be run with `cargo test`.
+Run `cargo test` in the directory containing `Cargo.toml`. The second test
+fails on purpose to show how Rust reports a failed assertion.
 
 ```shell
 $ cargo test
