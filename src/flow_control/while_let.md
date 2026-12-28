@@ -53,6 +53,28 @@ fn main() {
 }
 ```
 
+A `while let` loop is useful when one iteration sometimes needs more than
+one item. Here, `--name` consumes the next argument as its value, while
+`--verbose` stands alone.
+
+```rust,editable
+fn main() {
+    let mut args = ["--name", "Rust", "--verbose"].into_iter();
+
+    while let Some(arg) = args.next() {
+        match arg {
+            "--name" => {
+                if let Some(name) = args.next() {
+                    println!("{}", name);
+                }
+            }
+            "--verbose" => println!("verbose"),
+            _ => {}
+        }
+    }
+}
+```
+
 ### See also:
 
 [`enum`][enum], [`Option`][option], and the [RFC][while_let_rfc]
