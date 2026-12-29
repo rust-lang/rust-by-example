@@ -53,6 +53,10 @@ fn main() {
 So `fmt::Debug` definitely makes this printable but sacrifices some elegance.
 Rust also provides "pretty printing" with `{:#?}`.
 
+In the next example, `<'a>` declares a [lifetime parameter][lifetimes].
+The matching `'a` in `name: &'a str` means that the name is borrowed.
+The string data must remain valid for as long as the person borrows it.
+
 ```rust,editable
 #[derive(Debug)]
 struct Person<'a> {
@@ -81,3 +85,4 @@ and [`struct`][structs]
 [derive]: ../../trait/derive.md
 [fmt]: https://doc.rust-lang.org/std/fmt/
 [structs]: ../../custom_types/structs.md
+[lifetimes]: ../../scope/lifetime/struct.md
