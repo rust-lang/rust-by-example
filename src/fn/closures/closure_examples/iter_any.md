@@ -43,10 +43,15 @@ fn main() {
 
     // `iter()` for arrays yields `&i32`.
     println!("2 in array1: {}", array1.iter()     .any(|&x| x == 2));
-    // `into_iter()` for arrays yields `i32`.
+    // In Rust 2021 and later, `into_iter()` for arrays yields `i32`.
     println!("2 in array2: {}", array2.into_iter().any(|x| x == 2));
 }
 ```
+
+If you compile this example directly, use `rustc --edition=2021 main.rs`.
+In Rust 2015 and 2018, the method call `array2.into_iter()` yields references
+for backwards compatibility. In those editions, use
+`IntoIterator::into_iter(array2)` to iterate by value.
 
 ### See also:
 
