@@ -4,11 +4,9 @@ An array is a collection of objects of the same type `T`, stored in contiguous
 memory. Arrays are created using brackets `[]`, and their length, which is known
 at compile time, is part of their type signature `[T; length]`.
 
-Slices are similar to arrays, but their length is not known at compile time.
-Instead, a slice is a two-word object; the first word is a pointer to the data,
-the second word is the length of the slice. The word size is the same as usize,
-determined by the processor architecture, e.g. 64 bits on an x86-64. Slices can
-be used to borrow a section of an array and have the type signature `&[T]`.
+A slice lets you borrow a section of an array. Its length can vary at runtime.
+A slice reference, `&[T]`, stores a pointer to the first element and a length
+in elements. Each takes one machine word (the size of a `usize`).
 
 ```rust,editable,ignore,mdbook-runnable
 use std::mem;
@@ -42,8 +40,8 @@ fn main() {
 
     // Slices can point to a section of an array.
     // They are of the form [starting_index..ending_index].
-    // `starting_index` is the first position in the slice.
-    // `ending_index` is one more than the last position in the slice.
+    // The range selects indices in the original array. For example,
+    // `&ys[1..4]` starts at `ys[1]` and has length 3, not 4.
     println!("Borrow a section of the array as a slice.");
     analyze_slice(&ys[1 .. 4]);
 
