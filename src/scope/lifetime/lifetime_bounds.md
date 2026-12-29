@@ -43,6 +43,31 @@ fn main() {
 }
 ```
 
+The reference `&'a T` already implies `T: 'a`, so you can omit the explicit
+`+ 'a` in `print_ref`. What if we take `T` by value instead and store it in a
+closure that can be called later?
+
+```rust,editable
+use std::fmt::Debug;
+
+fn print_later<'a, T>(value: T) -> Box<dyn FnOnce() + 'a>
+where
+    T: Debug + 'a,
+{
+    Box::new(move || println!("{:?}", value))
+}
+
+fn main() {
+    let text = String::from("hello");
+    let show = print_later(&text);
+    show();
+}
+```
+
+Here, the closure owns `value`, but that value can itself be a reference.
+Try removing `+ 'a` from the bound on `T`. The compiler can no longer prove
+that the captured value lives long enough for the returned closure.
+
 ### See also:
 
 [generics][generics], [bounds in generics][bounds], and
