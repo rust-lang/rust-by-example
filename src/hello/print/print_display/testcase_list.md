@@ -13,6 +13,14 @@ Using `?` on `write!` looks like this:
 write!(f, "{}", value)?;
 ```
 
+Removing `?` from an intermediate write can still produce the same output
+when every write succeeds. The compiler warns about the unused result
+(`unused_must_use`). If the writer fails, `?` returns that error immediately.
+Without it, a later write could succeed and hide the earlier failure.
+
+The last `write!` below needs no `?` because its result is returned directly
+from `fmt`.
+
 With `?` available, implementing `fmt::Display` for a `Vec` is
 straightforward:
 
