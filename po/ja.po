@@ -7060,7 +7060,7 @@ msgid ""
 "        // the same result, because they refer to the same function.\n"
 msgstr ""
 "// `self`キーワードは現在のモジュールスコープを示します。\n"
-"        // この場合は`my`です。`self::function()`と`funcition()`は\n"
+"        // この場合は`my`です。`self::function()`と`function()`は\n"
 "        // 同じ関数であるため、同じ結果になります。\n"
 
 #: src/mod/super.md:38
